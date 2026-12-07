@@ -37,6 +37,7 @@ struct MovieCard: View {
     }
 }
 struct ContentView: View {
+    @State private var searchText = ""
     let movies = [
         Movie(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Earth's heroes team up to stop a huge alien attack."),
         Movie(title: "Inception", genre: "Sci-Fi", rating: "8.8", color: .blue, poster: "inception", description: "A thief enters people's dreams to steal their secrets."),
@@ -46,12 +47,22 @@ struct ContentView: View {
         Movie(title: "Dune", genre: "Sci-Fi", rating: "8.0", color: .brown, poster: "dune", description: "A young man fights for control of a desert planet.")
     ]
     let columns = Array(repeating: GridItem(.flexible(), spacing: 15), count: 2)
+//    search filter for movies
+    var filterMovies : [Movie]{
+        if searchText.isEmpty{
+            return movies
+        }
+        else {
+            return movies.filter { $0.title.lowercased().contains(searchText.lowercased()) }
 
+        }
+    }
     var body: some View {
         NavigationStack {
+
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 15) {
-                    ForEach(movies) { movie in
+                    ForEach(filterMovies) { movie in
                         NavigationLink {
                             MovieDetail(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color , poster: movie.poster , description: movie.description)
                         } label: {
@@ -63,6 +74,8 @@ struct ContentView: View {
                 .padding()
             }
             .navigationTitle("Movies")
+            .searchable(text: $searchText, prompt: "Search movies")
+            
         }
     }
 }
