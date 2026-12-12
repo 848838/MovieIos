@@ -50,7 +50,8 @@ struct SeatSelection: View {
             }
             .font(.caption)
 
-            Text("Showtime: " + time)
+            Text(title + " at " + time)
+
                 .font(.headline)
                 .foregroundStyle(.gray)
 

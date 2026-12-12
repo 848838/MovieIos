@@ -61,8 +61,19 @@ struct ContentView: View {
       
     var body: some View {
         NavigationStack {
-
+ 
             ScrollView {
+                Color.red
+                    .frame(height: 300)
+                    .overlay {
+                        Image("batman")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: 500)
+                            .clipped()
+          
+                    }
+                    .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 30, bottomTrailingRadius: 30))
                 LazyVGrid(columns: columns, spacing: 15) {
                     ForEach(filterMovies) { movie in
                         NavigationLink {
@@ -72,10 +83,16 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                     }
+             
                 }
+               
                 .padding()
+
+
             }
-            .navigationTitle("Movies")
+            .ignoresSafeArea(edges: .top)
+
+            .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: "Search movies")
             .toolbar {
                 NavigationLink {
@@ -84,6 +101,7 @@ struct ContentView: View {
                     Image(systemName: "ticket")
                 }
             }
+            .tint(.red)
         }
     }
 }

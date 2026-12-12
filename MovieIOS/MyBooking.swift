@@ -6,14 +6,18 @@ struct MyBookings: View {
     var body: some View {
         List(bookings) { ticket in
             VStack(alignment: .leading, spacing: 4) {
-                Text(ticket.movie)
-                    .font(.headline)
+                HStack {
+                    Image(systemName: "ticket.fill")
+                        .foregroundStyle(.red)
+                    Text(ticket.movie)
+                        .font(.headline)
+                }
                 Text("Time: " + ticket.time)
                 Text("Seats: " + ticket.seats)
                 Text("Total: ₹\(ticket.total)")
             }
         }
-        .navigationTitle("My Bookings")
+        .navigationTitle("My Bookings (\(bookings.count))")
     }
 }
 
