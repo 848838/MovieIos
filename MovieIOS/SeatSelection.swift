@@ -106,6 +106,9 @@ struct SeatSelection: View {
         .navigationTitle(title)
         .alert("Booking Confirmed 🎉", isPresented: $showConfirm) {
             Button("OK", role: .cancel) {
+                let seatText = selectedSeats.sorted().map { String($0) }.joined(separator: ", ")
+                let ticket = Booking(movie: title, time: time, seats: seatText, total: totalPrice)
+                bookings.append(ticket)
                 selectedSeats = []
                 dismiss()
             }

@@ -58,6 +58,7 @@ struct ContentView: View {
 
         }
     }
+      
     var body: some View {
         NavigationStack {
 
@@ -76,7 +77,13 @@ struct ContentView: View {
             }
             .navigationTitle("Movies")
             .searchable(text: $searchText, prompt: "Search movies")
-            
+            .toolbar {
+                NavigationLink {
+                    MyBookings(bookings: bookings)
+                } label: {
+                    Image(systemName: "ticket")
+                }
+            }
         }
     }
 }
