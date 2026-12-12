@@ -37,6 +37,7 @@ struct MovieCard: View {
     }
 }
 struct ContentView: View {
+    @State private var bookings:[Booking] = []
     @State private var searchText = ""
     let movies = [
         Movie(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Earth's heroes team up to stop a huge alien attack."),
@@ -64,7 +65,7 @@ struct ContentView: View {
                 LazyVGrid(columns: columns, spacing: 15) {
                     ForEach(filterMovies) { movie in
                         NavigationLink {
-                            MovieDetail(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color , poster: movie.poster , description: movie.description)
+                            MovieDetail(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color, poster: movie.poster, description: movie.description, bookings: $bookings)
                         } label: {
                             MovieCard(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color, poster: movie.poster , description: movie.description )
                         }
