@@ -6,8 +6,10 @@ struct Movie: Identifiable {
     let genre: String
     let rating: String
     let color: Color
-    let poster : String
-    var description: String
+    let poster: String
+    let description: String
+    let year: String
+    let duration: String
+    let tomato: String
+    let longDescription: String
 }
-
-

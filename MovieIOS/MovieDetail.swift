@@ -1,36 +1,78 @@
 import SwiftUI
 
-
 struct MovieDetail : View {
-    
+
     var title: String
     var genre: String
     var rating: String
     var color : Color
     var poster : String
     var description :String
+    var year: String
+    var duration: String
+    var tomato: String
+    var longDescription: String
     @Binding var bookings: [Booking]
     @State private var selectedTime = "10 AM"
+
     var body: some View {
-        
         ScrollView {
-            VStack(alignment:.leading,  spacing: 12) {
-                Image(poster)
-                    .resizable()
-                    .scaledToFill()
+            VStack(alignment: .leading, spacing: 12) {
+                Color.clear
                     .frame(height: 450)
+                    .overlay {
+                        Image(poster)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipped()
-                    .frame(maxWidth: .infinity)
 
                 Text(title)
                     .font(.system(size: 39))
                     .bold()
                     .padding(.horizontal, 20)
 
-                Text(genre)
+                Text(year + " • " + duration + " • " + genre)
                     .foregroundStyle(color)
                     .padding(.horizontal, 20)
                     .font(.system(size: 19))
+
+                HStack(spacing: 15) {
+                    HStack {
+                        Image(systemName: "star.fill")
+                            .foregroundStyle(.yellow)
+                        Text(rating + "/10")
+                            .bold()
+                    }
+                    .padding()
+                    .background(Color.gray.opacity(0.15))
+                    .cornerRadius(10)
+
+                    HStack {
+                        Image(systemName: "leaf.fill")
+                            .foregroundStyle(.red)
+                        Text("Tomato " + tomato)
+                            .bold()
+                    }
+                    .padding()
+                    .background(Color.gray.opacity(0.15))
+                    .cornerRadius(10)
+                }
+                .padding(.horizontal, 20)
+
+                Text("About")
+                    .font(.headline)
+                    .padding(.horizontal, 20)
+
+                Text(longDescription)
+                    .font(.system(size: 17))
+                    .foregroundStyle(.gray)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+
+                Text("Showtimes")
+                    .font(.headline)
+                    .padding(.horizontal, 20)
 
                 HStack {
                     ForEach(["10 AM", "2 PM", "6 PM"], id: \.self) { time in
@@ -41,19 +83,15 @@ struct MovieDetail : View {
                         .background(selectedTime == time ? color : Color.gray.opacity(0.2))
                         .foregroundStyle(selectedTime == time ? .white : .primary)
                         .cornerRadius(10)
-                   
                     }
                 }
                 .padding(.horizontal, 20)
             }
-            Text(description)
-                .font(.system(size: 20))
-                .padding(.horizontal, 20)
         }
         .ignoresSafeArea(edges: .top)
-        .safeAreaInset(edge:.bottom){
-            NavigationLink("Book Ticket"){
-                SeatSelection(title: title , time: selectedTime , bookings: $bookings)
+        .safeAreaInset(edge: .bottom) {
+            NavigationLink("Book Ticket") {
+                SeatSelection(title: title, time: selectedTime, bookings: $bookings)
             }
             .font(.headline)
             .foregroundStyle(.white)
@@ -63,10 +101,11 @@ struct MovieDetail : View {
             .cornerRadius(12)
             .padding(.horizontal, 20)
         }
-        }
+        .toolbar(.hidden, for: .tabBar)
 
     }
+}
 
 #Preview {
-    MovieDetail(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", bookings: .constant([]))
+    MovieDetail(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "Test long text", bookings: .constant([]))
 }
