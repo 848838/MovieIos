@@ -54,6 +54,14 @@ struct ContentView: View {
     ]
 
     let columns = Array(repeating: GridItem(.flexible(), spacing: 15), count: 2)
+    let foods = [
+        ("Popcorn", "popcorn.fill"),
+        ("Coke", "cup.and.saucer.fill"),
+        ("Nachos", "triangle.fill"),
+        ("Burger", "fork.knife"),
+        ("Pizza", "circle.lefthalf.filled"),
+        ("Fries", "takeoutbag.and.cup.and.straw.fill")
+    ]
 
     var filterMovies: [Movie] {
         var result = movies
@@ -75,6 +83,7 @@ struct ContentView: View {
                 Color.red
                     .frame(height: 400)
                     .overlay {
+                        Image("avengers")
                         Image("avengers")
                             .resizable()
                             .scaledToFill()
@@ -113,7 +122,39 @@ struct ContentView: View {
                     .padding(.horizontal)
                     .padding(.top, 15)
                 }
+                Image("adbanner")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 120)
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .cornerRadius(15)
+                    .padding(.horizontal)
+                    .padding(.top, 15)
+                
+                Text("Food & Beverages")
+                    .font(.title3)
+                    .bold()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.top, 15)
 
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 15) {
+                        ForEach(foods, id: \.0) { food in
+                            VStack(spacing: 8) {
+                                Image(systemName: food.1)
+                                    .font(.system(size: 30))
+                                Text(food.0)
+                                    .font(.caption)
+                            }
+                            .frame(width: 80, height: 90)
+                            .background(Color.orange.opacity(0.2))
+                            .cornerRadius(12)
+                        }
+                    }
+                    .padding(.horizontal)
+                }
                 LazyVGrid(columns: columns, spacing: 15) {
                     ForEach(filterMovies) { movie in
                         NavigationLink {
@@ -128,7 +169,7 @@ struct ContentView: View {
             }
             .ignoresSafeArea(edges: .top)
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, prompt: "Search movies")
+
         }
     }
 }
@@ -143,8 +184,9 @@ struct ContentView: View {
             Text("Bookings page")
         }
 
-        Tab("Search", systemImage: "magnifyingglass", role: .search) {
-            Text("Search page")
+        Tab("SearchMovie", systemImage: "magnifyingglass", role: .search) {
+            SearchMovie(movies: allMovies)
+
         }
     }
 }

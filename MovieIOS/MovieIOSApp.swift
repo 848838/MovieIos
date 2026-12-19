@@ -14,8 +14,8 @@ struct MovieIOSApp: App {
                     
                 }
 
-                Tab("Search", systemImage: "magnifyingglass", role: .search) {
-                    Text("Search page")
+                Tab("SearchMovie", systemImage: "magnifyingglass", role: .search) {
+                    Text("Search pages")
                 }
             }
         }

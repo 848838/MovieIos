@@ -100,6 +100,8 @@ struct MovieDetail : View {
             .background(color)
             .cornerRadius(12)
             .padding(.horizontal, 20)
+            .background(.background)
+            
         }
         .toolbar(.hidden, for: .tabBar)
 
