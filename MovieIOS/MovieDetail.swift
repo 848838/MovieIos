@@ -12,7 +12,9 @@ struct MovieDetail : View {
     var duration: String
     var tomato: String
     var longDescription: String
+
     @Binding var bookings: [Booking]
+    var goHome: () -> Void
     @State private var selectedTime = "10 AM"
 
     var body: some View {
@@ -91,7 +93,10 @@ struct MovieDetail : View {
         .ignoresSafeArea(edges: .top)
         .safeAreaInset(edge: .bottom) {
             NavigationLink("Book Ticket") {
-                SeatSelection(title: title, time: selectedTime, bookings: $bookings)
+                ShowtimesView(title: title, bookings: $bookings
+                ,
+                              goHome: goHome
+                )
             }
             .font(.headline)
             .foregroundStyle(.white)
@@ -109,5 +114,5 @@ struct MovieDetail : View {
 }
 
 #Preview {
-    MovieDetail(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "Test long text", bookings: .constant([]))
+    MovieDetail(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "Test long text", bookings: .constant([]) , goHome: { })
 }

@@ -43,6 +43,7 @@ struct ContentView: View {
     @State private var bookings:[Booking] = []
     @State private var searchText = ""
     @State private var selectedGenre = "All"
+    @State private var stackID = UUID()
     let genres = ["All", "Action", "Sci-Fi", "Drama"]
     let movies = [
         Movie(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Earth's heroes team up to stop a huge alien attack.", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "When the Mad Titan Thanos comes to collect the Infinity Stones, the Avengers must join forces with new allies. Together they fight across Earth and space to protect half of all life in the universe."),
@@ -55,12 +56,12 @@ struct ContentView: View {
 
     let columns = Array(repeating: GridItem(.flexible(), spacing: 15), count: 2)
     let foods = [
-        ("Popcorn", "popcorn.fill"),
-        ("Coke", "cup.and.saucer.fill"),
-        ("Nachos", "triangle.fill"),
-        ("Burger", "fork.knife"),
-        ("Pizza", "circle.lefthalf.filled"),
-        ("Fries", "takeoutbag.and.cup.and.straw.fill")
+        ("Popcorn", "popcorn.fill", "₹250"),
+        ("Coke", "cup.and.saucer.fill", "₹120"),
+        ("Nachos", "triangle.fill", "₹200"),
+        ("Burger", "fork.knife", "₹180"),
+        ("Pizza", "circle.lefthalf.filled", "₹300"),
+        ("Fries", "takeoutbag.and.cup.and.straw.fill", "₹150")
     ]
 
     var filterMovies: [Movie] {
@@ -142,36 +143,69 @@ struct ContentView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
                         ForEach(foods, id: \.0) { food in
-                            VStack(spacing: 8) {
+                            VStack(spacing: 10) {
                                 Image(systemName: food.1)
-                                    .font(.system(size: 30))
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 70, height: 70)
+                                    .background(Color.orange)
+                                    .clipShape(Circle())
+
                                 Text(food.0)
+                                    .font(.subheadline)
+                                    .bold()
+
+                                Text(food.2)
                                     .font(.caption)
+                                    .foregroundStyle(.gray)
                             }
-                            .frame(width: 80, height: 90)
-                            .background(Color.orange.opacity(0.2))
-                            .cornerRadius(12)
+                            .frame(width: 110)
+                            .padding(.vertical, 14)
+                            .background(Color.white)
+                            .cornerRadius(16)
+                            .shadow(color: .black.opacity(0.1), radius: 6, y: 3)
                         }
                     }
                     .padding(.horizontal)
+                    .padding(.vertical, 8)
                 }
                 LazyVGrid(columns: columns, spacing: 15) {
                     ForEach(filterMovies) { movie in
                         NavigationLink {
-                            MovieDetail(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color, poster: movie.poster, description: movie.description, year: movie.year, duration: movie.duration, tomato: movie.tomato, longDescription: movie.longDescription, bookings: $bookings)
+                            MovieDetail(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color, poster: movie.poster, description: movie.description, year: movie.year, duration: movie.duration, tomato: movie.tomato, longDescription: movie.longDescription, bookings: $bookings, goHome: { stackID = UUID() })
                         } label: {
                             MovieCard(title: movie.title, genre: movie.genre, rating: movie.rating, color: movie.color, poster: movie.poster, description: movie.description)
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                
                 .padding()
+                Text("Special Credit Card")
+                    .font(.title3)
+                    .bold()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                
+                Image("cardoffer")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 200)
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .cornerRadius(15)
+                    .padding(.horizontal)
+                    .padding(.top, 15)
+                
             }
             .ignoresSafeArea(edges: .top)
             .navigationBarTitleDisplayMode(.inline)
 
         }
+        .id(stackID)
+
     }
+    
 }
 
 #Preview {

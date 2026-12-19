@@ -21,7 +21,7 @@ struct ScrollTest: View {
                                .font(.caption)
                        }
                        .frame(width: 80, height: 90)
-                       .background(Color.orange.opacity(0.2))
+                       .background(Color.gray.opacity(0.2))
                        .cornerRadius(12)
                    }
                }

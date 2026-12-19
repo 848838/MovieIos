@@ -4,8 +4,9 @@ struct SeatSelection: View {
     var title: String
     var time: String
     @State private var selectedSeats: [Int] = []
-    @State private var showConfirm = false
+    @State private var showPage = false
     @Binding var bookings : [Booking]
+    var goHome: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     let soldSeats = [4, 6, 2, 9]
@@ -21,6 +22,24 @@ struct SeatSelection: View {
         }
     }
 
+    func seatColor(for seat: Int) -> Color {
+        if soldSeats.contains(seat) {
+            return Color.gray.opacity(0.3)
+        } else if selectedSeats.contains(seat) {
+            return Color.red
+        } else {
+            return Color.clear
+        }
+    }
+
+    func seatBorder(for seat: Int) -> Color {
+        if soldSeats.contains(seat) {
+            return Color.clear
+        } else {
+            return Color.green
+        }
+    }
+
     var totalPrice: Int {
         var total = 0
         for seat in selectedSeats {
@@ -29,99 +48,125 @@ struct SeatSelection: View {
         return total
     }
 
+    var seatText: String {
+        selectedSeats.sorted().map { String($0) }.joined(separator: ", ")
+    }
+
     var body: some View {
         VStack(spacing: 20) {
-            Text("Screen this side")
-                .foregroundStyle(.gray)
+            VStack(spacing: 6) {
+                UnevenRoundedRectangle(bottomLeadingRadius: 60, bottomTrailingRadius: 60)
+                    .fill(Color.gray.opacity(0.3))
+                    .frame(height: 12)
+                    .padding(.horizontal, 30)
+
+                Text("SCREEN THIS SIDE")
+                    .font(.caption2)
+                    .foregroundStyle(.gray)
+            }
+            .padding(.top, 10)
 
             HStack(spacing: 20) {
                 HStack {
-                    Image(systemName: "chair.fill").foregroundStyle(.gray)
+                    RoundedRectangle(cornerRadius: 3)
+                        .stroke(Color.green, lineWidth: 1)
+                        .frame(width: 16, height: 16)
                     Text("Free")
                 }
                 HStack {
-                    Image(systemName: "chair.fill").foregroundStyle(.red)
+                    RoundedRectangle(cornerRadius: 3)
+                        .fill(Color.red)
+                        .frame(width: 16, height: 16)
                     Text("Selected")
                 }
                 HStack {
-                    Image(systemName: "chair.fill").foregroundStyle(.black)
+                    RoundedRectangle(cornerRadius: 3)
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 16, height: 16)
                     Text("Sold")
                 }
             }
             .font(.caption)
 
             Text(title + " at " + time)
-
                 .font(.headline)
                 .foregroundStyle(.gray)
 
             LazyVGrid(columns: columns, spacing: 15) {
-                ForEach(1...30, id: \.self) { seat in
-                    VStack(spacing: 2) {
-                        Image(systemName: "chair.fill")
-                            .font(.title)
-                            .foregroundStyle(soldSeats.contains(seat) ? .black : (selectedSeats.contains(seat) ? .red : .gray))
-
-                        Text("₹\(price(for: seat))")
-                            .font(.caption2)
-                            .foregroundStyle(.gray)
-                    }
-                    .onTapGesture {
-                        if soldSeats.contains(seat) {
-                            return
+                ForEach(1...35, id: \.self) { seat in
+                    Text("\(seat)")
+                        .font(.caption)
+                        .frame(width: 40, height: 40)
+                        .foregroundStyle(selectedSeats.contains(seat) ? Color.white : Color.primary)
+                        .background(seatColor(for: seat))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 6)
+                                .stroke(seatBorder(for: seat), lineWidth: 1)
+                        )
+                        .cornerRadius(6)
+                        .onTapGesture {
+                            if soldSeats.contains(seat) {
+                                return
+                            }
+                            if selectedSeats.contains(seat) {
+                                selectedSeats.removeAll { $0 == seat }
+                            } else {
+                                selectedSeats.append(seat)
+                            }
                         }
-                        if selectedSeats.contains(seat) {
-                            selectedSeats.removeAll { $0 == seat }
-                        } else {
-                            selectedSeats.append(seat)
-                        }
-                    }
                 }
             }
             .padding()
 
-            Text("Seats selected: \(selectedSeats.count)")
-                .font(.headline)
-
-            Text("Total Price: \(totalPrice)")
-                .font(.headline)
-
-            Text("Seats: \(selectedSeats.sorted().map { String($0) }.joined(separator: ", "))")
-                .foregroundStyle(.gray)
-
             Spacer()
         }
         .safeAreaInset(edge: .bottom) {
-            Button("Confirm Booking") {
-                showConfirm = true
+            VStack(spacing: 12) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(selectedSeats.isEmpty ? "No seats selected" : "Seats: " + seatText)
+                            .font(.subheadline)
+                            .foregroundStyle(.gray)
+                        Text("₹\(totalPrice)")
+                            .font(.title2)
+                            .bold()
+                    }
+                    Spacer()
+                }
+
+                Button("Confirm Booking") {
+                    let ticket = Booking(movie: title, time: time, seats: seatText, total: totalPrice)
+                    bookings.append(ticket)
+                    showPage = true
+                }
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(selectedSeats.isEmpty ? Color.gray : Color.red)
+                .cornerRadius(12)
+                .disabled(selectedSeats.isEmpty)
             }
-            .font(.headline)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(selectedSeats.isEmpty ? Color.gray : Color.red)
-            .cornerRadius(12)
-            .padding(.horizontal)
-            .disabled(selectedSeats.isEmpty)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(.background)
         }
         .navigationTitle(title)
-        .alert("Booking Confirmed 🎉", isPresented: $showConfirm) {
-            Button("OK", role: .cancel) {
-                let seatText = selectedSeats.sorted().map { String($0) }.joined(separator: ", ")
-                let ticket = Booking(movie: title, time: time, seats: seatText, total: totalPrice)
-                bookings.append(ticket)
-                selectedSeats = []
-                dismiss()
-            }
-        } message: {
-            Text("Seats: \(selectedSeats.sorted().map { String($0) }.joined(separator: ", ")). Total: ₹\(totalPrice)")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $showPage) {
+            BookingConfirmed(
+                title: title,
+                time: time,
+                seats: seatText,
+                total: totalPrice,
+                goHome: goHome
+            )
         }
     }
 }
 
 #Preview {
     NavigationStack {
-        SeatSelection(title: "Avengers", time: "10 AM", bookings: .constant([]))
-
+        SeatSelection(title: "Avengers", time: "10 AM", bookings: .constant([]) , goHome: { })
     }
 }
