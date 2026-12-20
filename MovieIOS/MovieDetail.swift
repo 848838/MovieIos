@@ -77,7 +77,7 @@ struct MovieDetail : View {
                     .padding(.horizontal, 20)
 
                 HStack {
-                    ForEach(["10 AM", "2 PM", "6 PM"], id: \.self) { time in
+                    ForEach(["11 AM", "5 PM", "7 PM"], id: \.self) { time in
                         Button(time) {
                             selectedTime = time
                         }
