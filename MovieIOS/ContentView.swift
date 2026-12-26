@@ -14,9 +14,13 @@ struct MovieCard: View {
             Color.clear
                 .frame(height: 130)
                 .overlay {
-                    Image(poster)
-                        .resizable()
-                        .scaledToFill()
+                    AsyncImage(url: URL(string: poster)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        Color.gray.opacity(0.3)
+                    }
                 }
                 .clipped()
                 .cornerRadius(7)
