@@ -38,8 +38,3 @@ struct SearchMovie: View {
         }
     }
 }
-
-let movies = [
-    Movie(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "Test"),
-    Movie(title: "Batman", genre: "Action", rating: "9.0", color: .orange, poster: "batman", description: "Test", year: "2008", duration: "2h 32m", tomato: "94%", longDescription: "Test")
-]

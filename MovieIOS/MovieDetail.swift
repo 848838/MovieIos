@@ -1,21 +1,20 @@
 import SwiftUI
 
-struct MovieDetail : View {
-
+struct MovieDetail: View {
     var title: String
     var genre: String
     var rating: String
-    var color : Color
-    var poster : String
-    var description :String
+    var color: Color
+    var poster: String
+    var description: String
     var year: String
     var duration: String
     var tomato: String
     var longDescription: String
+    var cast: [Cast]
 
     @Binding var bookings: [Booking]
     var goHome: () -> Void
-    @State private var selectedTime = "10 AM"
 
     var body: some View {
         ScrollView {
@@ -72,31 +71,40 @@ struct MovieDetail : View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
 
-                Text("Showtimes")
+                Text("Cast")
                     .font(.headline)
                     .padding(.horizontal, 20)
 
-                HStack {
-                    ForEach(["11 AM", "5 PM", "7 PM"], id: \.self) { time in
-                        Button(time) {
-                            selectedTime = time
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 15) {
+                        ForEach(cast) { actor in
+                            VStack(spacing: 6) {
+                                AsyncImage(url: URL(string: actor.photo)) { image in
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                } placeholder: {
+                                    Color.gray.opacity(0.3)
+                                }
+                                .frame(width: 70, height: 70)
+                                .clipShape(Circle())
+
+                                Text(actor.name)
+                                    .font(.caption)
+                                    .lineLimit(1)
+                                    .frame(width: 80)
+                            }
                         }
-                        .padding()
-                        .background(selectedTime == time ? color : Color.gray.opacity(0.2))
-                        .foregroundStyle(selectedTime == time ? .white : .primary)
-                        .cornerRadius(10)
                     }
+                    .padding(.horizontal, 20)
                 }
-                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
         }
         .ignoresSafeArea(edges: .top)
         .safeAreaInset(edge: .bottom) {
             NavigationLink("Book Ticket") {
-                ShowtimesView(title: title, bookings: $bookings
-                ,
-                              goHome: goHome
-                )
+                ShowtimesView(title: title, bookings: $bookings, goHome: goHome)
             }
             .font(.headline)
             .foregroundStyle(.white)
@@ -105,14 +113,20 @@ struct MovieDetail : View {
             .background(color)
             .cornerRadius(12)
             .padding(.horizontal, 20)
+            .padding(.vertical, 10)
             .background(.background)
-            
         }
         .toolbar(.hidden, for: .tabBar)
-
     }
 }
 
 #Preview {
-    MovieDetail(title: "Avengers", genre: "Action", rating: "8.5", color: .red, poster: "avengers", description: "Test", year: "2018", duration: "2h 29m", tomato: "85%", longDescription: "Test long text", bookings: .constant([]) , goHome: { })
+    NavigationStack {
+        MovieDetail(
+            title: "Avengers", genre: "Action", rating: "8.5", color: .red,
+            poster: "avengers", description: "Test", year: "2018",
+            duration: "2h 29m", tomato: "85%", longDescription: "Test long text",
+            cast: [], bookings: .constant([]), goHome: { }
+        )
+    }
 }

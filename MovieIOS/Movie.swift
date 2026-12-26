@@ -12,4 +12,10 @@ struct Movie: Identifiable {
     let duration: String
     let tomato: String
     let longDescription: String
+    let cast: [Cast]
+}
+struct Cast: Identifiable {
+    let id = UUID()
+    let name: String
+    let photo: String   // a web link (URL) as text
 }
